@@ -1,65 +1,572 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pedro Arthur Fonseca Silva - Portfólio</title>
-    
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/responsive.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedro Arthur — Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0b0c0f;
+      --surface:   #13151a;
+      --border:    #1e2128;
+      --accent:    #5fff8a;
+      --accent2:   #3de8ff;
+      --muted:     #4a4f5c;
+      --text:      #e8eaf0;
+      --text-dim:  #8891a4;
+      --radius:    14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Noise grain overlay ─────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .6;
+    }
+
+    /* ─── Glow blobs ──────────────────────────────────────── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .12;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--accent);  top: -200px; right: -200px; }
+    .blob-2 { width: 500px; height: 500px; background: var(--accent2); bottom: -150px; left: -150px; }
+
+    /* ─── Layout ──────────────────────────────────────────── */
+    .wrapper { max-width: 1060px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+    /* ─── Header ──────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,12,15,.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 32px;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav { display: flex; align-items: center; gap: 8px; }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-dim);
+      font-size: .85rem;
+      font-family: 'DM Mono', monospace;
+      transition: background .2s, color .2s;
+    }
+
+    .nav-link:hover { background: var(--surface); color: var(--text); }
+
+    .nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ─── Hero ────────────────────────────────────────────── */
+    .hero {
+      padding: 100px 0 80px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      color: var(--accent);
+      background: rgba(95,255,138,.08);
+      border: 1px solid rgba(95,255,138,.2);
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .4; transform: scale(.7); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      -webkit-text-stroke: 1px var(--accent);
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #000;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(95,255,138,.3);
+    }
+
+    /* ─── Profile card ────────────────────────────────────── */
+    .profile-card {
+      width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .profile-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: 6px;
+    }
+
+    .profile-role {
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      color: var(--accent);
+    }
+
+    /* ─── Divider ─────────────────────────────────────────── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ─── Sections ────────────────────────────────────────── */
+    .section { padding: 72px 0; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 40px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+
+    /* ─── About ───────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color .3s;
+    }
+
+    .about-card:hover { border-color: var(--muted); }
+
+    .about-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(95,255,138,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.2rem;
+    }
+
+    .about-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .about-card p {
+      font-size: .9rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* ─── Skills ──────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .skill-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      transition: border-color .25s, transform .25s;
+      cursor: default;
+    }
+
+    .skill-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .skill-chip img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .skill-label {
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      color: var(--text-dim);
+    }
+
+    /* Skill chips for langs without icons */
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      color: var(--text-dim);
+      margin: 6px;
+      transition: border-color .2s, color .2s;
+    }
+
+    .skill-badge:hover { border-color: var(--accent2); color: var(--text); }
+
+    .skill-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    /* ─── Footer ──────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1060px;
+      margin: 0 auto;
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── Animations ──────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { animation: fadeUp .6s ease both; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .22s; }
+    .delay-3 { animation-delay: .34s; }
+    .delay-4 { animation-delay: .46s; }
+
+    /* ─── Responsive ──────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 64px 0 48px;
+      }
+
+      .hero-desc { margin: 0 auto 36px; }
+
+      .profile-card {
+        width: 180px;
+        margin: 0 auto;
+        order: -1;
+      }
+
+      .about-grid { grid-template-columns: 1fr; }
+
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .header-inner { padding: 14px 20px; }
+      .wrapper { padding: 0 20px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
 <body>
-    <body>
-    <header>
-        <div class="container">
-            <h1>Pedro Arthur</h1>
+  <!-- Background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
 
-            <nav>
-                <a href="https://github.com/TioYukimura" target="_blank">
-                    <img src="img/github-logo.png" alt="Perfil do GitHub">
-                </a>
-                
-                <a href="https://www.linkedin.com/in/pedro-arthur-15b356312/" class="linkedin-icon" target="_blank">
-                    <img src="img/linkedin-logo-linkedin-icon-transparent-free-png (1).png" alt="Perfil do LinkedIn" width="50px" height="50px">
-                </a>
-            </nav>
-        </div>
-    </header>
+  <!-- ─── Header ─────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">pedro<span>.</span>arthur</a>
+      <nav>
+        <a href="https://github.com/TioYukimura" target="_blank" class="nav-link" aria-label="GitHub">
+          <!-- GitHub icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.087.636-1.337-2.22-.253-4.555-1.111-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.2 22 16.447 22 12.021 22 6.484 17.522 2 12 2z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/pedro-arthur-15b356312/" target="_blank" class="nav-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          LinkedIn
+        </a>
+      </nav>
+    </div>
+  </header>
 
-    <main class="container">
-        <section class="main-content">
-            <div class="about">
-                <h2>Sobre mim</h2>
-                <p>
-Estudante de Análise e Desenvolvimento de Sistemas com experiência prática no desenvolvimento de projetos com Node.js e bancos de dados SQL. Possuo conhecimento em linguagens como Java e Python. Busco uma oportunidade de estágio para aplicar minhas habilidades em um ambiente profissional e contribuir com soluções inovadoras.               </p>
-            </div>
+  <!-- ─── Hero ───────────────────────────────────────── -->
+  <section class="wrapper">
+    <div class="hero">
+      <div>
+        <div class="hero-tag fade-up">Disponível para estágio</div>
+        <h1 class="fade-up delay-1">
+          Olá, sou<br>
+          Pedro <em>Arthur</em>
+        </h1>
+        <p class="hero-desc fade-up delay-2">
+          Estudante de Análise e Desenvolvimento de Sistemas apaixonado por criar soluções com Node.js, SQL e tecnologias web. Buscando minha primeira oportunidade profissional para crescer e contribuir.
+        </p>
+        <a href="https://github.com/TioYukimura" target="_blank" class="hero-cta fade-up delay-3">
+          Ver projetos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
 
-            <div class="tech">
-                <h2>Tecnologias</h2>
-                <div class="tech-logos">
-                    <img src="img/html.png" alt="HTML5">
-                    <img src="img/css.jpg" alt="CSS3">
-                    <img src="img/js.jpg" alt="JavaScript">
-                    <img src="img/rn.png" alt="React">
-                </div>
-            </div>
-        </section>
-        <aside class="profile">
-            <div class="profile-pic-container">
-                <div class="profile-pic">
-    <img src="img/image.jpeg" alt="Foto de perfil">
-</div>
-                <p>Pedro Arthur Fonseca Silva</p>
-            </div>
-        </aside>
-    </main>
+      <div class="profile-card fade-up delay-4">
+        <img src="img/image.jpeg" alt="Pedro Arthur" class="avatar" />
+        <div class="profile-name">Pedro Arthur</div>
+        <div class="profile-role">// dev em formação</div>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; Pedro Arthur Fonseca Silva, 2025 - Todos os direitos reservados.</p>
-        </div>
-    </footer>
+  <hr class="section-divider">
+
+  <!-- ─── Sobre ──────────────────────────────────────── -->
+  <section class="section wrapper" id="sobre">
+    <div class="section-label">01 — Sobre mim</div>
+    <h2 class="section-title">Quem sou eu</h2>
+    <p style="color:var(--text-dim); max-width:600px; font-size:.95rem; line-height:1.8;">
+      Sou um desenvolvedor em formação com foco em back-end e web. Gosto de resolver problemas reais com código limpo e tenho experiência prática em projetos pessoais que envolvem Node.js, SQL e desenvolvimento front-end.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-icon">🎓</div>
+        <h3>Formação</h3>
+        <p>Cursando Análise e Desenvolvimento de Sistemas, com foco em engenharia de software e boas práticas de desenvolvimento.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">⚡</div>
+        <h3>Foco atual</h3>
+        <p>Aprofundando conhecimentos em Node.js, APIs REST, bancos de dados SQL e aprendendo novas tecnologias como React Native.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🎯</div>
+        <h3>Objetivo</h3>
+        <p>Conseguir uma oportunidade de estágio onde possa aplicar minhas habilidades, aprender com profissionais experientes e crescer na área.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🌱</div>
+        <h3>Aprendizado contínuo</h3>
+        <p>Sempre estudando novas linguagens e ferramentas. Tenho base em Java e Python além das tecnologias web que uso no dia a dia.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ─── Habilidades ────────────────────────────────── -->
+  <section class="section wrapper" id="habilidades">
+    <div class="section-label">02 — Tecnologias</div>
+    <h2 class="section-title">Stack & ferramentas</h2>
+    <p style="color:var(--text-dim); font-size:.9rem; margin-bottom:8px;">Tecnologias que uso no dia a dia dos projetos:</p>
+
+    <div class="skills-grid">
+      <div class="skill-chip">
+        <img src="img/html.png" alt="HTML5" />
+        <span class="skill-label">HTML5</span>
+      </div>
+      <div class="skill-chip">
+        <img src="img/css.jpg" alt="CSS3" />
+        <span class="skill-label">CSS3</span>
+      </div>
+      <div class="skill-chip">
+        <img src="img/js.jpg" alt="JavaScript" />
+        <span class="skill-label">JavaScript</span>
+      </div>
+      <div class="skill-chip">
+        <img src="img/rn.png" alt="React Native" />
+        <span class="skill-label">React Native</span>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;">
+      <p style="color:var(--text-dim); font-size:.85rem; margin-bottom:14px; font-family:'DM Mono',monospace;">// Outras linguagens &amp; ferramentas</p>
+      <div>
+        <span class="skill-badge"><span class="skill-dot"></span>Node.js</span>
+        <span class="skill-badge"><span class="skill-dot"></span>SQL</span>
+        <span class="skill-badge"><span class="skill-dot"></span>Java</span>
+        <span class="skill-badge"><span class="skill-dot"></span>Python</span>
+        <span class="skill-badge"><span class="skill-dot"></span>Git</span>
+        <span class="skill-badge"><span class="skill-dot"></span>REST APIs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────── -->
+  <footer>
+    <span>© 2025 Pedro Arthur Fonseca Silva</span>
+    <span>Todos os direitos reservados.</span>
+  </footer>
 </body>
 </html>
